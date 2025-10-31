@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Shopping Cart Section</title>
+<link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <style>
+    .main-container {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 0 0 48px 0;
+      display: flex;
+      flex-direction: row;
+      gap: 28px;
+    }
+    .cart-section {
+      flex: 3;
+      min-width: 480px;
+    }
+    .order-summary {
+      flex: 1.2;
+      min-width: 350px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px #0003;
+      padding: 28px 24px;
+      margin-top: 38px;
+      position: sticky;
+      top: 28px;
+      height: max-content;
+    }
+    .cart-table {
+      width: 99%;
+      border-collapse: separate;
+      border-spacing: 0 10px;
+      background: transparent;
+    }
+    .cart-table th, .cart-table td {
+      text-align: center;
+      padding: 18px;
+      font-size: 1.21rem;
+    }
+    .cart-table th {
+      background: #41ad42;
+      color: #222;
+      font-weight: 500;
+      border-top-left-radius: 14px;
+      border-top-right-radius: 14px;
+      letter-spacing: 1px;
+    }
+    .cart-table td {
+      background: #fff;
+      border-radius: 13px;
+    }
+    .cart-item-row {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 16px #0001;
+    }
+    .cart-img {
+      width: 118px;
+      height: 118px;
+      object-fit: contain;
+      border-radius: 13px;
+      box-shadow: 0 2px 7px #0001;
+      background: #fff;
+    }
+    .cart-product-name {
+      font-size: 1.25rem;
+      font-weight: 500;
+      text-shadow: 1px 1px 4px #ccc;
+      letter-spacing: 0.5px;
+    }
+    .cart-price {
+      font-size: 1.29rem;
+      font-weight: 700;
+    }
+    .cart-qty-controls {
+      display: inline-flex;
+      align-items: center;
+      background: #fff;
+      border-radius: 22px;
+      font-size: 1.19rem;
+      border: 1.5px solid #222;
+      padding: 5px 18px;
+      gap:8px;
+      min-width: 108px;
+    }
+    .qty-btn {
+      background: #fff;
+      color: #1a1363;
+      border: none;
+      border-radius: 30px;
+      width: 38px;
+      height: 38px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px #0001;
+      outline: none;
+    }
+    .qty-value {
+      font-size: 1.25rem;
+      width: 32px;
+      text-align: center;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .cart-actions-row {
+      margin: 26px 0 7px 0;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .cart-coupon-input {
+      font-size: 1.13rem;
+      font-family: 'Poppins', sans-serif;
+      padding: 13px 12px;
+      border-radius: 24px;
+      border: 1.5px solid #bbb;
+      outline: none;
+      width: 205px;
+    }
+    .apply-coupon-btn {
+      background: #41ad42;
+      color: #fff;
+      border: none;
+      border-radius: 32px;
+      padding: 18px 56px;
+      font-size: 1.17rem;
+      cursor: pointer;
+      box-shadow: 0 2px 7px #0001;
+      margin: 0 8px;
+      transition: background 0.15s;
+      outline: none;
+    }
+    .apply-coupon-btn:active, .apply-coupon-btn:focus {background: #2b8a2e;}
+    .clear-cart-btn {
+      color: #eab543;
+      font-size: 1.14rem;
+      font-weight: 400;
+      background: transparent;
+      border: none;
+      margin-left: 35px;
+      cursor: pointer;
+      text-decoration: underline;
+      transition: color 0.2s;
+    }
+    .clear-cart-btn:hover {color: #b57311;}
+
+    .order-summary h3 {
+      margin-bottom: 24px;
+      font-size: 1.36rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .order-summary-content {
+      font-size: 1.21rem;
+      margin-bottom: 26px;
+    }
+    .order-summary-content .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 6px 0;
+    }
+    .order-summary-content .row strong, .order-summary-content .row span {display: inline-block;}
+    .order-summary-content .row strong {font-weight: 700;}
+    .total-val-row {
+      margin-top: 18px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      margin-top: 28px;
+      padding: 16px 0;
+      font-size: 1.19rem;
+      background: #000;
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 14px #0002;
+      transition: background 0.12s;
+    }
+    .checkout-btn:active, .checkout-btn:focus {background: #1a1363;}
+
+    @media (max-width: 1000px){
+      .main-container{flex-direction:column;}
+      .order-summary{margin-top:16px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="main-container">
+    <div class="cart-section">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Names</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="cart-tbody">
+          <!-- Product Rows Populated by JS -->
+        </tbody>
+      </table>
+      <div class="cart-actions-row">
+        <input type="text" id="coupon-input" class="cart-coupon-input" placeholder="Coupencode">
+        <button class="apply-coupon-btn" onclick="applyCoupon()">Apply coupen</button>
+        <button class="clear-cart-btn" onclick="clearCart()">Clear Shopping cart</button>
+      </div>
+    </div>
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div class="order-summary-content" id="summary-details">
+        <!-- Details Populated by JS -->
+      </div>
+      <div class="total-val-row">
+        <span>Total</span>
+        <span id="grand-total">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to checkout</button>
+    </div>
+  </div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script>
+const products = [
+  {
+    id: 0,
+    name: "Ashirvaad Attaas",
+    price: 200,
+    img: "images/cart1.png",
+    qty: 1
+  },
+  {
+    id: 1,
+    name: "Fresh Bananana",
+    price: 14,
+    img: "images/cart2.png",
+    qty: 1
+  },
+  {
+    id: 2,
+    name: "Cabbage",
+    price: 134,
+    img: "images/cart3.png",
+    qty: 1
+  }
+];
+
+let cart = products.map(p=>({...p}));
+let couponDiscount = 100;  // as per screenshot, $100 discount applied by default
+let couponApplied = true;
+
+function renderCart() {
+  const tbody = document.getElementById('cart-tbody');
+  tbody.innerHTML = '';
+  cart.forEach((prod, idx) => {
+    const tr = document.createElement('tr');
+    tr.classList.add('cart-item-row');
+    tr.innerHTML = `
+      <td><img src="${prod.img}" class="cart-img"></td>
+      <td class="cart-product-name">${prod.name}</td>
+      <td>
+        <div class="cart-qty-controls">
+          <button class="qty-btn" onclick="updateQty(${prod.id}, -1)">-</button>
+          <input type="text" class="qty-value" value="${prod.qty}">
+          <button class="qty-btn" onclick="updateQty(${prod.id}, 1)">+</button>
+        </div>
+      </td>
+      <td class="cart-price">$${prod.price * prod.qty}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+  renderSummary();
+}
+
+function updateQty(id, val) {
+  cart = cart.map(p => {
+    if (p.id === id) {
+      let q = p.qty + val;
+      if(q<1) q=1;
+      return {...p, qty: q};
+    }
+    return p;
+  });
+  renderCart();
+}
+
+function clearCart() {
+  cart = [];
+  renderCart();
+}
+
+function applyCoupon() {
+  const code = document.getElementById('coupon-input').value.trim().toLowerCase();
+  // You can set any valid code here
+  if(code === 'save100') {
+    couponDiscount = 100;
+    couponApplied = true;
+    alert('Coupon applied! $100 off');
+  } else {
+    couponDiscount = 0;
+    couponApplied = false;
+    alert('Invalid coupon');
+  }
+  renderSummary();
+}
+
+function renderSummary() {
+  const summary = document.getElementById('summary-details');
+  const items = cart.length;
+  let subtotal = cart.reduce((t, p) => t + (p.price * p.qty), 0);
+  let shipping = 0;
+  let taxes = 0;
+  let discount = couponApplied ? couponDiscount : 0;
+  let grandtotal = subtotal - discount;
+  summary.innerHTML = `
+    <div class="row"><strong>Items</strong> <span>${items}</span></div>
+    <div class="row"><strong>Subtotal</strong> <span>$${subtotal}</span></div>
+    <div class="row"><strong>Shipping</strong> <span>Rs.00.0</span></div>
+    <div class="row"><strong>Taxes</strong> <span>Rs.00.0</span></div>
+    <div class="row"><strong>Coupen Discount</strong> <span>$${discount}</span></div>
+  `;
+  document.getElementById('grand-total').textContent = `$${grandtotal}`;
+}
+
+function proceedToCheckout() {
+  // Page redirect (change as needed)
+  window.location.href = '/billing.html';
+}
+
+renderCart();
+</script>
+</body>
+</html>

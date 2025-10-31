@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Log Out</title>
+ <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css"> 
+  <style>
+    .main-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-align: center;
+      color: #1a1a1a;
+      font-family: 'Poppins', serif;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+    .main-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      padding-top: 32px;
+    }
+    .sidebar {
+      width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 36px;
+      padding-top: 24px;
+    }
+    .side-btn {
+      width: 400px;
+      border-radius: 22px;
+      font-size: 2rem;
+      font-weight: 500;
+      padding: 28px 0;
+      color: #fff;
+      box-shadow: 2px 6px 11px rgba(44,44,44,0.07);
+      border: none;
+      cursor: pointer;
+      background: #62bb60;
+      margin-bottom: 14px;
+      transition: background 0.2s;
+    }
+    .side-btn.active {
+      background: #000;
+      color: #fff;
+    }
+    /* Content */
+    .logout-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      margin-top: 30px;
+    }
+    .logout-header {
+      font-size: 2.5rem;
+      color: #181818;
+      text-align: center;
+      font-family: 'Poppins', serif;
+      margin-bottom: 34px;
+      font-weight: 600;
+    }
+    .confirm-msg {
+      margin-bottom: 56px;
+      font-size: 1.5rem;
+      color: #444;
+      text-align: center;
+      font-family: 'Poppins', serif;
+    }
+    .logout-btn-wrap {
+      text-align: center;
+      width: 100%;
+    }
+    .logout-btn {
+      background: #54b856;
+      color: #fff;
+      font-size: 2rem;
+      border-radius: 18px;
+      border: none;
+      padding: 22px 89px;
+      font-family: 'Poppins', serif;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 2px 6px 11px rgba(44,44,44,0.10);
+      transition: background 0.17s;
+    }
+    .logout-btn:hover {
+      background: #44ae46;
+    }
+    @media (max-width:1100px) {
+      .main-container { flex-direction: column; align-items: center; }
+      .sidebar { width:90vw; }
+      .side-btn { width:80vw; }
+      .logout-header { font-size:1.4rem;}
+      .logout-btn { font-size:1.1rem; padding:16px 33px;}
+    }
+    @media (max-width:700px) {
+      .main-title { font-size: 1.2rem; }
+      .side-btn { font-size:1.1rem; padding:16px 0;}
+      .confirm-msg { font-size:1rem; }
+      .logout-content { margin-top:14px;}
+      .logout-btn { font-size:0.96rem; padding:12px 19px;}
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="main-title">My Account</div>
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button class="side-btn" onclick="window.location.href='account.html'">Personal Information</button>
+      <button class="side-btn" onclick="window.location.href='order.html'">My Order</button>
+      <button class="side-btn" onclick="window.location.href='password.html'">Password Manager</button>
+      <button class="side-btn active" onclick="window.location.href='logout.html'">Logout</button>
+    </div>
+    <!-- Content -->
+    <div class="logout-content">
+      <div class="logout-header">Log Out</div>
+      <div class="confirm-msg">Are you sure, you want to log out?</div>
+      <div class="logout-btn-wrap">
+        <button class="logout-btn" onclick="window.location.href='account.html'">Yes,Logout</button>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+</body>
+</html>

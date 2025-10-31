@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Categories</title>
+<link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+<style>
+.products-area {
+  flex: 1;
+  padding: 40px 0 0 0;
+}
+
+.products-title {
+  margin-left: 44px;
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #151a2e;
+}
+
+.gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.product-row {
+  display: flex;
+  gap: 34px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-left: 44px;
+  padding-bottom: 14px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.product-row::-webkit-scrollbar {
+  display: none;
+}
+
+.product-card {
+  flex: 0 0 calc((100% - 120px) / 3);
+  background: #ddd1d1;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.22s, transform 0.15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  box-shadow: 0 7px 40px rgba(94, 190, 110, 0.13);
+  transform: translateY(-3px);
+}
+
+.product-img-wrap {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #f5f5f5;
+  position: relative;
+}
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.discount-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #dbf62d;
+  color: #2d3012;
+  font-size: 1.06rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+
+.card-heart {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 58px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.heart-icon {
+  width: 80px;
+  height: 60px;
+  display: block;
+  position: relative;
+}
+.heart-icon svg {
+  width: 100%; height: 100%;
+  fill: lightgreen;
+  transition: fill 0.2s;
+}
+.heart-icon .pink-dot {
+  position: absolute;
+  top: 18px; left: 8px;
+  width: 10px; height: 10px;
+  background: #ff3a83;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 0 3px #ee73b8;
+}
+
+.product-info {
+  padding: 15px 14px 18px 14px;
+}
+.prod-type {
+  color: #2e954f;
+  font-size: 1.09rem;
+  font-weight: 600;
+}
+.prod-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.prod-weight {
+  color: #757575;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.prod-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.prod-rating {
+  font-size: 1.09rem;
+  color: #f9be23;
+  font-weight: 500;
+}
+.add-btn {
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid #e1e1e1;
+  font-size: 1.08rem;
+  cursor: pointer;
+  padding: 7px 22px;
+  margin-top: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cart-icon {
+  color: #fe6ca6;
+  font-size: 1.28rem;
+}
+@media (max-width: 992px) {
+  .products-title {
+    margin-left: 28px;
+    font-size: 1.9rem;
+  }
+
+  .product-row {
+    gap: 24px;
+    padding-left: 28px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 60px) / 2);
+  }
+
+  .product-img-wrap {
+    height: 200px;
+  }
+
+  .prod-name {
+    font-size: 1.1rem;
+  }
+
+  .prod-price {
+    font-size: 1.15rem;
+  }
+
+  .add-btn {
+    font-size: 1rem;
+    padding: 6px 18px;
+  }
+}
+
+/* Mobile View (max-width: 600px) */
+@media (max-width: 600px) {
+  .products-title {
+    margin-left: 18px;
+    font-size: 1.7rem;
+    text-align: left;
+  }
+
+  .product-row {
+    gap: 18px;
+    padding-left: 18px;
+  }
+
+  .product-card {
+    flex: 0 0 85%;
+  }
+
+  .product-img-wrap {
+    height: 180px;
+  }
+
+  .prod-type {
+    font-size: 1rem;
+  }
+
+  .prod-name {
+    font-size: 1.05rem;
+  }
+
+  .prod-weight, 
+  .prod-price, 
+  .prod-rating {
+    font-size: 0.95rem;
+  }
+
+  .add-btn {
+    font-size: 0.95rem;
+    padding: 6px 16px;
+  }
+
+  .discount-label {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+
+  .card-heart {
+    width: 44px;
+    height: 38px;
+  }
+
+  .heart-icon {
+    width: 60px;
+    height: 44px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html" class="active">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" >About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html" class="active">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <!-- Products -->
+  <section class="products-area">
+    <div class="products-title">Categories</div>
+    <div class="gallery-rows">
+
+      <!-- ROW 1 -->
+      <div class="product-row" id="productRow1">
+        <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cart2.png" alt="Sugar">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Fruits</div>
+          <div class="prod-name">Bannana</div>
+          <div class="prod-weight">500g</div>
+          <div class="prod-price">$14</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="productdetail.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/img-1.png" alt="Ragi Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Snacks & Sweets</div>
+          <div class="prod-name">Box of Chocolate</div>
+          <div class="prod-weight">750kg</div>
+          <div class="prod-price">$234</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/img-2.png" alt="Ashirvaad Attaa">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Vegetables</div>
+          <div class="prod-name">Red Onion</div>
+          <div class="prod-weight">750g</div>
+          <div class="prod-price">$114</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/img-3.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Fruits</div>
+          <div class="prod-name">Fresh Green Apple</div>
+          <div class="prod-weight">250g</div>
+          <div class="prod-price">$320</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/tomato.jpeg" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Vegetables</div>
+          <div class="prod-name">Fresh Tomato</div>
+          <div class="prod-weight">1kg</div>
+          <div class="prod-price">$14</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+      </div>
+      <!-- Product 1 -->
+      
+      <!-- ROW 2 -->
+      <div class="product-row" id="productRow2">
+       <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pho1.png" alt="Sugar">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Olive oil</div>
+          <div class="prod-weight">500l</div>
+          <div class="prod-price">$450 </div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="productdetail.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro2.png" alt="Ragi Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Ragi Flour</div>
+          <div class="prod-weight">750kg</div>
+          <div class="prod-price">$234</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pho3.png" alt="Ashirvaad Attaa">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Gold Winner</div>
+          <div class="prod-weight">750g</div>
+          <div class="prod-price">$114</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pho4.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Fruits</div>
+          <div class="prod-name">Omani Dates</div>
+          <div class="prod-weight">500g</div>
+          <div class="prod-price">$400</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro2.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Ragi Flour</div>
+          <div class="prod-weight">250g</div>
+          <div class="prod-price">$320</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+    </div> 
+
+      <!-- ROW 3 -->
+      <div class="product-row" id="productRow3">
+        <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic1.png" alt="Sugar">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Vegetables</div>
+          <div class="prod-name">Red Onion</div>
+          <div class="prod-weight">750g</div>
+          <div class="prod-price">$114</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="productdetail.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro3.png" alt="Ragi Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Rice Flour</div>
+          <div class="prod-weight">500g</div>
+          <div class="prod-price">$332</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic-3.png" alt="Ashirvaad Attaa">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Fruits</div>
+          <div class="prod-name">Pomegranate</div>
+          <div class="prod-weight">1kg</div>
+          <div class="prod-price">$114</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic-4.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Fruits</div>
+          <div class="prod-name">Dragon Fruits</div>
+          <div class="prod-weight">730g</div>
+          <div class="prod-price">$536</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pic-5.webp" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Cashew</div>
+          <div class="prod-weight">250g</div>
+          <div class="prod-price">$144</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script>
+const rows = document.querySelectorAll(".product-row");
+rows.forEach(row => {
+  let isDown = false;
+  let startX, scrollLeft;
+  row.addEventListener("mousedown", (e) => {
+    isDown = true;
+    startX = e.pageX - row.offsetLeft;
+    scrollLeft = row.scrollLeft;
+  });
+  row.addEventListener("mouseleave", () => (isDown = false));
+  row.addEventListener("mouseup", () => (isDown = false));
+  row.addEventListener("mousemove", (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - row.offsetLeft;
+    const walk = (x - startX) * 0.9;
+    row.scrollLeft = scrollLeft - walk;
+  });
+});
+
+function toggleHeart(btn) {
+  const svg = btn.querySelector("svg");
+  const isActive = svg.style.fill === "red";
+  svg.style.fill = isActive ? "lightgreen" : "red";
+}
+</script>
+ <script>
+    function goCheckout(){
+      window.location.href = "/billing.html";
+    }
+    
+  </script>
+</body>
+</html>

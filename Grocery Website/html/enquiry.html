@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquiry</title>
+   <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <style>
+    .enquiry-container {
+      display: flex;
+      width: 100%;
+      min-height: 100vh;
+    }
+    .enquiry-form-wrap {
+      background: #51b551;
+      padding: 40px 40px 32px 60px;
+      flex: 1 1 55%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-width: 420px;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      font-size: 1.68rem;
+      color: #181818;
+      margin-bottom: 5px;
+      font-family: 'Poppins', serif;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"] {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 2px solid #222;
+      font-size: 1.25rem;
+      margin-top: 7px;
+      font-family: 'Poppins', serif;
+      outline: none;
+      background: #fff;
+      color: #222;
+    }
+
+    .form-group input[type="text"]:focus,
+    .form-group input[type="email"]:focus,
+    .form-group textarea:focus {
+      border: 2px solid #1b8d38;
+      background: #f7fff7;
+    }
+
+    .form-group textarea {
+      padding: 16px 18px;
+      border-radius: 10px;
+      border: 2px solid #222;
+      font-size: 1.22rem;
+      font-family: 'Poppins', serif;
+      min-height: 150px;
+      max-height: 210px;
+      outline: none;
+      resize: vertical;
+      background: #fff;
+      color: #222;
+      margin-top: 7px;
+    }
+
+    .submit-btn-wrap {
+      margin-top: 24px;
+      text-align: left;
+    }
+
+    .submit-btn {
+      padding: 15px 70px;
+      background: #49a947;
+      border: none;
+      outline: none;
+      color: #fff;
+      border-radius: 14px;
+      font-size: 1.65rem;
+      font-weight: 600;
+      font-family: 'Poppins', serif;
+      cursor: pointer;
+      box-shadow: 2px 8px 17px rgba(44,62,44,0.06);
+      transition: background 0.17s;
+    }
+
+    .submit-btn:hover {
+      background: #18781e;
+    }
+
+    /* ---------- Image Section ---------- */
+    .enquiry-bg {
+      flex: 1 1 45%;
+      min-width: 370px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .enquiry-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ---------- Popup ---------- */
+    .popup-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.18);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-content {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(44,44,44,0.18);
+      padding: 34px 60px;
+      text-align: center;
+      font-size: 2rem;
+      color: #27a127;
+      font-family: 'Poppins', serif;
+      font-weight: 600;
+    }
+
+    .popup-close-btn {
+      background: #49a947;
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      font-size: 1.12rem;
+      font-family: 'Poppins', serif;
+      padding: 10px 30px;
+      margin-top: 28px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    /* ---------- Responsive Design ---------- */
+
+    /* 📱 Tablet view */
+    @media (max-width: 900px) {
+      .enquiry-container {
+        flex-direction: column;
+      }
+
+      .enquiry-form-wrap {
+        padding: 28px 7vw;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .enquiry-bg {
+        width: 100%;
+        height: 300px;
+        min-height: 220px;
+      }
+
+      .enquiry-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .form-row {
+        gap: 20px;
+      }
+
+      .form-group label {
+        font-size: 1.4rem;
+      }
+
+      .submit-btn {
+        font-size: 1.3rem;
+        padding: 13px 45px;
+      }
+
+      .popup-content {
+        font-size: 1.5rem;
+        padding: 28px 40px;
+      }
+    }
+
+    /* 📱 Mobile view */
+    @media (max-width: 600px) {
+      .enquiry-form-wrap {
+        padding: 20px 6vw;
+      }
+
+      .form-row {
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .form-group label {
+        font-size: 1.08rem;
+      }
+
+      .form-group input,
+      .form-group textarea {
+        font-size: 1rem;
+        padding: 14px 14px;
+      }
+
+      .submit-btn {
+        width: 100%;
+        font-size: 1.1rem;
+        padding: 12px 0;
+      }
+
+      .enquiry-bg {
+        height: 220px;
+        min-height: 180px;
+      }
+
+      .enquiry-bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .popup-content {
+        font-size: 1.15rem;
+        padding: 20px 24px;
+      }
+
+      .popup-close-btn {
+        font-size: 1rem;
+        padding: 8px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="enquiry-container">
+    <!-- Form Area -->
+    <div class="enquiry-form-wrap">
+      <form id="enquiryForm" autocomplete="off">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name*</label>
+            <input type="text" id="firstName" placeholder="Ex. John" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name*</label>
+            <input type="text" id="lastName" placeholder="Ex. Doe" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">E-mail*</label>
+            <input type="email" id="email" placeholder="example@gmail.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone*</label>
+            <input type="text" id="phone" placeholder="Enter phone number" required>
+          </div>
+        </div>
+        <div class="form-group subject">
+          <label for="subject">Subject*</label>
+          <input type="text" id="subject" placeholder="Enter subject" required>
+        </div>
+        <div class="form-group message">
+          <label for="message">Your Message*</label>
+          <textarea id="message" placeholder="Enter message here" required></textarea>
+        </div>
+        <div class="submit-btn-wrap">
+          <button class="submit-btn" type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Background image area -->
+    <div class="enquiry-bg">
+      <img src="images/enq.png" alt="Enquiry Illustration">
+    </div>
+  </div>
+
+  <!-- Popup for success -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-content">
+      Your enquiry has been sent successfully!
+      <br>
+      <button type="button" class="popup-close-btn" onclick="closePopup()">OK</button>
+    </div>
+  </div>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+  <script>
+    // Popup logic
+    const enquiryForm = document.getElementById('enquiryForm');
+    const popupOverlay = document.getElementById('popupOverlay');
+
+    enquiryForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      popupOverlay.style.display = 'flex';
+    });
+
+    function closePopup() {
+      popupOverlay.style.display = 'none';
+      enquiryForm.reset();
+    }
+  </script>
+</body>
+</html>

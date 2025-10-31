@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Order</title>
+  <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <style>
+.main-title {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  font-family: 'Poppins', serif;
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* Order summary */
+.order-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #54b856;
+  color: #212121;
+  border-radius: 0;
+  padding: 28px 40px 28px 54px;
+  font-size: 1.4rem;
+}
+.order-summary-col {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.order-summary-col span {
+  font-size: 1.11rem;
+  color: #222;
+}
+.invoice-btn {
+  background: #fff;
+  color: #222;
+  border: none;
+  font-size: 1.35rem;
+  border-radius: 32px;
+  padding: 16px 60px;
+  cursor: pointer;
+  font-family: 'Poppins', serif;
+  box-shadow: 0 2px 12px rgba(44,44,44,0.07);
+}
+
+/* Product list */
+.order-list {
+  margin-top: 44px;
+  margin-bottom: 30px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 20px;
+  border: 2px solid #222;
+  border-radius: 0;
+  background: #fff;
+  margin-bottom: 24px;
+  min-height: 122px;
+  padding: 0;
+}
+.order-img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 0;
+  background: #fff;
+  border-right: 2px solid #222;
+}
+.product-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px 0 34px;
+  width: 100%;
+}
+.product-name {
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  text-shadow: 0 1px 0 #eee;
+}
+.product-date,
+.product-price {
+  font-size: 1.25rem;
+  color: #222;
+  font-weight: 700;
+}
+
+/* Charges section */
+.charges-wrap {
+  margin-top: 10px;
+  width: 100%;
+  max-width: 1560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.charge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #54b856;
+  border: 2px solid #222;
+  border-radius: 0;
+  margin-bottom: 25px;
+  padding: 36px 58px;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #212121;
+}
+.charge-row .charge-val {
+  font-size: 2.1rem;
+  font-weight: bold;
+}
+.total-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 44px;
+  font-size: 2.1rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  padding-right: 100px;
+}
+.total-label {
+  margin-right: 22px;
+  color: #222;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.track-btn-wrap {
+  text-align: right;
+  margin-top: 32px;
+  margin-right: 90px;
+}
+.track-btn {
+  background: #54b856;
+  color: #fff;
+  font-size: 2rem;
+  border-radius: 16px;
+  border: none;
+  padding: 15px 48px;
+  font-family: 'Poppins', serif;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 2px 6px 11px rgba(44,44,44,0.10);
+  transition: background 0.17s;
+}
+.track-btn:hover {
+  background: #44ae46;
+}
+@media (max-width: 992px) {
+  .order-summary {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px 28px;
+    gap: 18px;
+  }
+
+  .invoice-btn {
+    align-self: center;
+    font-size: 1.2rem;
+    padding: 12px 38px;
+  }
+
+  .order-item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    min-height: auto;
+  }
+
+  .order-img {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 2px solid #222;
+  }
+
+  .product-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 16px 0 0 0;
+  }
+
+  .product-name {
+    font-size: 1.4rem;
+  }
+
+  .product-date,
+  .product-price {
+    font-size: 1.15rem;
+  }
+
+  .charge-row {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 28px;
+    font-size: 1.6rem;
+  }
+
+  .charge-row .charge-val {
+    font-size: 1.8rem;
+  }
+
+  .total-row {
+    padding-right: 40px;
+    font-size: 1.7rem;
+  }
+
+  .track-btn-wrap {
+    margin-right: 40px;
+  }
+
+  .track-btn {
+    font-size: 1.6rem;
+    padding: 12px 36px;
+  }
+}
+@media (max-width: 600px) {
+  .main-title {
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+  }
+
+  .order-summary {
+    padding: 20px;
+    font-size: 1.1rem;
+  }
+
+  .order-summary-col span {
+    font-size: 1rem;
+  }
+
+  .invoice-btn {
+    width: 100%;
+    font-size: 1.1rem;
+    padding: 12px 0;
+  }
+
+  .order-item {
+    gap: 12px;
+    padding: 10px;
+  }
+
+  .product-name {
+    font-size: 1.25rem;
+  }
+
+  .product-date,
+  .product-price {
+    font-size: 1rem;
+  }
+
+  .charge-row {
+    font-size: 1.3rem;
+    padding: 20px;
+  }
+
+  .charge-row .charge-val {
+    font-size: 1.4rem;
+  }
+
+  .total-row {
+    justify-content: center;
+    padding-right: 0;
+    font-size: 1.4rem;
+  }
+
+  .total-label {
+    font-size: 1.1rem;
+  }
+
+  .track-btn-wrap {
+    text-align: center;
+    margin-right: 0;
+  }
+
+  .track-btn {
+    width: 100%;
+    font-size: 1.3rem;
+    padding: 12px 0;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+v
+  <div class="main-title">My Orders</div>
+  <div class="order-summary">
+    <div class="order-summary-col">
+      <span>Order ID</span>
+      <strong>#SJKD456FH</strong>
+    </div>
+    <div class="order-summary-col">
+      <span>Payment Method</span>
+      <strong>G-PAY</strong>
+    </div>
+    <div class="order-summary-col">
+      <span>Transaction Id</span>
+      <strong>TF59DHJK</strong>
+    </div>
+    <div class="order-summary-col">
+      <span>Estimate Delivery Date</span>
+      <strong>28 June 2025</strong>
+    </div>
+    <button class="invoice-btn">Download Invoice</button>
+  </div>
+  <!-- Product List -->
+  <div class="order-list">
+    <div class="order-item">
+      <img src="images/cart1.png" class="order-img" alt="Ashirvaad Attaas" />
+      <div class="product-info">
+        <div class="product-name">Ashirvaad Attaas</div>
+        <div class="product-date">22 August 2025</div>
+        <div class="product-price">$200</div>
+      </div>
+    </div>
+    <div class="order-item">
+      <img src="images/cart2.png" class="order-img" alt="Banana" />
+      <div class="product-info">
+        <div class="product-name">Banana</div>
+        <div class="product-date">23 August 2025</div>
+        <div class="product-price">$14</div>
+      </div>
+    </div>
+    <div class="order-item">
+      <img src="images/cart3.png" class="order-img" alt="Cabbage" />
+      <div class="product-info">
+        <div class="product-name">Cabbage</div>
+        <div class="product-date">24 August 2025</div>
+        <div class="product-price">$34</div>
+      </div>
+    </div>
+  </div>
+  <!-- Charges Section -->
+  <div class="charges-wrap">
+    <div class="charge-row">
+      <div>Shipping</div>
+      <div class="charge-val">$.00.0</div>
+    </div>
+    <div class="charge-row">
+      <div>Taxes</div>
+      <div class="charge-val">$.00.0</div>
+    </div>
+    <div class="charge-row">
+      <div>Coupon Discount</div>
+      <div class="charge-val">$.100</div>
+    </div>
+    <div class="total-row">
+      <span class="total-label">Total</span>
+      <span>$.248</span>
+    </div>
+  </div>
+  <!-- Track Order Button -->
+  <div class="track-btn-wrap">
+    <button class="track-btn" onclick="window.location.href='track.html'">Track Order</button>
+  </div>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+</body>
+</html>

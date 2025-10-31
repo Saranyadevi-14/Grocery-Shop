@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Aashirvaad Atta - Product Details</title>
+  <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <style>
+    .details-main-block {
+      display: flex;
+      max-width: 1450px;
+      margin: 0 auto;
+      padding: 32px 0 0 0;
+      gap: 0;
+      align-items: flex-start;
+      min-height: 680px;
+    }
+    .details-img-side {
+      flex: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #eeffae;
+      border-radius: 22px 0 0 22px;
+      min-height: 595px;
+      margin-right: 0;
+      margin-left: 18px;
+    }
+    .details-img-side img {
+      max-height: 470px;
+      max-width: 480px;
+      border-radius: 6px;
+      margin-right: 0;
+    }
+    .details-info-side {
+      flex: 3.2;
+      padding: 32px 48px 0 44px;
+      margin-right: 10px;
+      min-height: 520px;
+    }
+    .details-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+      color: #232323;
+      text-shadow: 1px 2px 6px #bbb;
+    }
+    .details-section-title {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 21px;
+      margin-top: 6px;
+      color: #232323;
+    }
+    .details-description {
+      font-size: 1.42rem;
+      font-weight: 400;
+      color: #232323;
+      margin-bottom: 26px;
+      line-height: 1.44;
+      max-width: 610px;
+    }
+    .details-highlight {
+      font-size: 1.15rem;
+      color: #232323;
+      margin-bottom: 14px;
+    }
+    .details-summary-card {
+      position: absolute;
+      left: 10px;
+      bottom: 31px;
+      background: #41ad42;
+      padding: 16px 22px 16px 32px;
+      border-radius: 0 0 22px 22px;
+      min-width: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .details-summary-title {
+      font-size: 1.32rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #222;
+    }
+    .details-price {
+      font-size: 1.48rem;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 6px;
+    }
+    .details-off {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #181818;
+      margin-right: 32px;
+    }
+    .details-rating {
+      font-size: 2.0rem;
+      color: #f5d206;
+      margin-left: 28px;
+    }
+    .details-rating span {
+      font-size: 2.0rem;
+      margin-left: 3px;
+    }
+    .details-btns-row {
+      display: flex;
+      gap: 38px;
+      margin-top: 36px;
+    }
+    .details-btn-checkout {
+      padding: 18px 100px;
+      background: #41ad42;
+      color: #232323;
+      border: none;
+      border-radius: 18px;
+      font-size: 1.52rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 11px #0001;
+      margin-right: 18px;
+      transition: background 0.18s;
+    }
+    .details-btn-checkout:active, .details-btn-checkout:focus {background: #189418; color: #fff;}
+    .details-btn-addcart {
+      padding: 18px 75px;
+      background: #fff;
+      color: #eab543;
+      border: 2px solid #bbb;
+      border-radius: 16px;
+      font-size: 1.48rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 2px 11px #0001;
+      margin-right: 18px;
+      transition: background 0.18s;
+    }
+    .details-btn-addcart:active, .details-btn-addcart:focus {background: #fff0c1;}
+ @media (max-width: 1100px) {
+  .details-main-block {
+    flex-direction: column;
+    min-height: auto;
+    max-width: 98vw;
+    padding: 16px 0 0 0;
+  }
+  .details-img-side {
+    min-height: 320px;
+    margin-left: 0;
+    border-radius: 22px 22px 0 0;
+    width: 100%;
+    padding: 10px 0;
+  }
+  .details-img-side img {
+    max-width: 92vw;
+    max-height: 250px;
+  }
+  .details-summary-card {
+    min-width: 320px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    position: static;
+    border-radius: 0 0 16px 16px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 12px 8px;
+    font-size: 1.05rem;
+  }
+  .details-info-side {
+    padding: 24px 12px 0 12px;
+    min-height: 290px;
+  }
+  .details-title {
+    font-size: 1.7rem;
+  }
+  .details-section-title, .details-description {
+    font-size: 1rem;
+  }
+  .details-btns-row {
+    gap: 16px;
+    flex-direction: column;
+  }
+  .details-btn-checkout, .details-btn-addcart {
+    padding: 14px 0;
+    width: 100%;
+    font-size: 1.12rem;
+    margin-right: 0;
+    min-width: 150px;
+  }
+}
+
+@media (max-width: 650px) {
+  .details-main-block {
+    max-width: 100vw;
+    padding: 2vw 0 0 0;
+  }
+  .details-img-side {
+    min-height: 140px;
+    padding: 4vw 0;
+  }
+  .details-img-side img {
+    max-width: 95vw;
+    max-height: 110px;
+  }
+  .details-summary-card {
+    flex-direction: column;
+    min-width: unset;
+    width: 100%;
+    padding: 8px 2vw;
+    font-size: 0.98rem;
+    border-radius: 0 0 12px 12px;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+  .details-info-side {
+    padding: 13px 2vw;
+  }
+  .details-title {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+  }
+  .details-section-title, .details-description {
+    font-size: 0.89rem;
+  }
+  .details-btns-row {
+    gap: 11px;
+    flex-direction: column;
+  }
+  .details-btn-checkout, .details-btn-addcart {
+    font-size: 0.98rem;
+    padding: 10px 0;
+    width: 100%;
+    min-width: 90px;
+  }
+}
+.products-area {
+  flex: 1;
+  padding: 40px 0 0 0;
+}
+.products-title {
+  margin-left: 44px;
+  font-size: 2.1rem;
+  font-weight: 600;
+  margin-bottom: 32px;
+  color: #151a2e;
+}
+
+.gallery-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.product-row {
+  display: flex;
+  gap: 34px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-left: 44px;
+  padding-bottom: 14px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.product-row::-webkit-scrollbar {
+  display: none;
+}
+
+/* Cards */
+.product-card {
+  flex: 0 0 calc((100% - 120px) / 3);
+  background: #ddd1d1;
+  border-radius: 18px;
+  scroll-snap-align: start;
+  box-shadow: 0 6px 36px rgba(0, 0, 0, 0.2);
+  transition: box-shadow 0.22s, transform 0.15s;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  box-shadow: 0 7px 40px rgba(94, 190, 110, 0.13);
+  transform: translateY(-3px);
+}
+
+.product-img-wrap {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: #f5f5f5;
+  position: relative;
+}
+.product-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.discount-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #dbf62d;
+  color: #2d3012;
+  font-size: 1.06rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 8px;
+}
+.wishlist-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: #fff;
+  border: 2.3px solid #e5e5e5;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 8px rgba(14, 68, 54, 0.06);
+}
+.wishlist-btn.active {
+  border-color: #fe6ca6;
+}
+.wishlist-btn .icon {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #dadada;
+  display: block;
+}
+.wishlist-btn.active .icon {
+  background: #fe6ca6;
+}
+
+.product-info {
+  padding: 15px 14px 18px 14px;
+}
+.prod-type {
+  color: #2e954f;
+  font-size: 1.09rem;
+  font-weight: 600;
+}
+.prod-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.prod-weight {
+  color: #757575;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.prod-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.prod-rating {
+  font-size: 1.09rem;
+  color: #f9be23;
+  font-weight: 500;
+}
+.add-btn {
+  background: #fff;
+  border-radius: 16px;
+  border: 2px solid #e1e1e1;
+  font-size: 1.08rem;
+  cursor: pointer;
+  padding: 7px 22px;
+  margin-top: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.cart-icon {
+  color: #fe6ca6;
+  font-size: 1.28rem;
+}
+.card-heart {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  width: 58px;
+  height: 48px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.heart-icon {
+  width: 80px;
+  height: 60px;
+  display: block;
+  position: relative;
+}
+.heart-icon svg {
+  width: 100%; height: 100%;
+  fill: lightgreen;
+  transition: fill 0.2s;
+}
+.heart-icon .pink-dot {
+  position: absolute;
+  top: 18px; left: 8px;
+  width: 10px; height: 10px;
+  background: #ff3a83;
+  border-radius: 50%;
+  z-index: 5;
+  box-shadow: 0 0 3px #ee73b8;
+}
+@media (max-width: 1024px) {
+  .products-title {
+    margin-left: 30px;
+    font-size: 1.9rem;
+    text-align: left;
+  }
+
+  .product-row {
+    gap: 26px;
+    padding-left: 30px;
+  }
+
+  .product-card {
+    flex: 0 0 calc((100% - 60px) / 2); /* Show 2 cards per row */
+  }
+
+  .product-img-wrap {
+    height: 200px;
+  }
+
+  .prod-name {
+    font-size: 1.05rem;
+  }
+
+  .prod-price {
+    font-size: 1.15rem;
+  }
+
+  .add-btn {
+    font-size: 1rem;
+    padding: 6px 18px;
+  }
+}
+@media (max-width: 768px) {
+  .products-area {
+    padding: 30px 0;
+  }
+
+  .products-title {
+    margin-left: 22px;
+    font-size: 1.7rem;
+  }
+
+  .gallery-rows {
+    gap: 34px;
+  }
+
+  .product-row {
+    gap: 20px;
+    padding-left: 22px;
+  }
+
+  .product-card {
+    flex: 0 0 78%; /* Show one main card per scroll view */
+  }
+
+  .product-img-wrap {
+    height: 190px;
+  }
+
+  .prod-type {
+    font-size: 1rem;
+  }
+
+  .prod-name {
+    font-size: 1.05rem;
+  }
+
+  .prod-weight {
+    font-size: 0.95rem;
+  }
+
+  .prod-price {
+    font-size: 1.1rem;
+  }
+
+  .add-btn {
+    font-size: 0.95rem;
+    padding: 6px 14px;
+  }
+
+  .wishlist-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .discount-label {
+    font-size: 0.95rem;
+    padding: 5px 9px;
+  }
+}
+@media (max-width: 480px) {
+  .products-title {
+    margin-left: 16px;
+    font-size: 1.45rem;
+  }
+
+  .product-row {
+    gap: 16px;
+    padding-left: 16px;
+  }
+
+  .product-card {
+    flex: 0 0 85%;
+  }
+
+  .product-img-wrap {
+    height: 160px;
+  }
+
+  .prod-name {
+    font-size: 1rem;
+  }
+
+  .prod-price {
+    font-size: 1rem;
+  }
+
+  .add-btn {
+    padding: 5px 12px;
+    font-size: 0.9rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="details-main-block">
+    <div class="details-img-side" style="position: relative;">
+      <img src="images/cart1.png" alt="Ashirvaad Attaa" />
+      <div class="details-summary-card">
+        <div>
+          <div class="details-summary-title">Ashirvaad Attaa</div>
+          <div class="details-price">$ .200</div>
+        </div>
+        <div class="details-off">25%Off</div>
+        <div class="details-rating">
+          &#9733;&#9733;&#9733;&#9733;&#9733;
+        </div>
+      </div>
+    </div>
+    <div class="details-info-side">
+      <div class="details-title">Asirvaad Attaa</div>
+      <div class="details-section-title">Freshness & Quality Focus</div>
+      <div class="details-description">
+        Made from the finest wheat grains, Aashirvaad Atta brings you soft, fluffy rotis packed with natural goodness and taste.<br><br>
+        Trusted by millions of Indian households, Aashirvaad Atta delivers the authentic taste of home with every meal<br><br>
+        Rich in fiber and essential nutrients, Aashirvaad Atta helps you and your family stay healthy and energized every day
+      </div>
+      <div class="details-btns-row">
+        <button class="details-btn-checkout" onclick="goCheckout()">Checkout</button>
+        <a href="whislist.html"><button class="details-btn-addcart" onclick="addToCart()">Addcart+</button></a>
+      </div>
+    </div>
+  </div>
+<section class="products-area">
+  <div class="products-title">Similar Products</div>
+  <div class="gallery-rows">
+    <div class="product-row" id="productRow1">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro1.png" alt="Sugar">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Almond</div>
+          <div class="prod-weight">750g</div>
+          <div class="prod-price">$134</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro4.png" alt="Ragi Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Sugar</div>
+          <div class="prod-weight">1kg</div>
+          <div class="prod-price">$50</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro2.png" alt="Ashirvaad Attaa">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Ragi Flour</div>
+          <div class="prod-weight">250g</div>
+          <div class="prod-price">$320</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/cart1.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Ashirvaad Attaa</div>
+          <div class="prod-weight">1g</div>
+          <div class="prod-price">$200</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="images/pro3.png" alt="Rice Flour">
+          <span class="discount-label">20% off</span>
+          <button class="card-heart" onclick="toggleHeart(this)">
+          <span class="heart-icon"><svg viewBox="0 0 24 24"><path d="M12.1 8.2C13.2 6.4 15.4 5.8 17.1 7c1.6 1.1 2.1 3.2 1.1 4.9-.4.6-1.1 1-1.6 1.6-.8.7-1.6 1.5-2.3 2.2-.4.3-.7.7-1.2.7-.4.1-.9-.4-1.2-.7l-2.3-2.2c-.5-.5-1.2-1-1.6-1.6-1-1.7-.5-3.7 1.1-4.9C8.6 5.8 10.8 6.3 12.1 8.2z"/></svg></span>
+        </button>
+        </div>
+        <div class="product-info">
+          <div class="prod-type">Grocery</div>
+          <div class="prod-name">Rice Flour</div>
+          <div class="prod-weight">500g</div>
+          <div class="prod-price">$332</div>
+          <div class="prod-rating">⭐ 4.5</div>
+        <a href="cart.html" style="text-decoration: none;"><button class="add-btn">Add <span class="cart-icon">🛒</span></button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script>
+const row = document.getElementById("productRow1");
+let isDown = false;
+let startX, scrollLeft;
+row.addEventListener("mousedown", (e) => {
+  isDown = true;
+  startX = e.pageX - row.offsetLeft;
+  scrollLeft = row.scrollLeft;
+});
+row.addEventListener("mouseleave", () => (isDown = false));
+row.addEventListener("mouseup", () => (isDown = false));
+row.addEventListener("mousemove", (e) => {
+  if (!isDown) return;
+  e.preventDefault();
+  const x = e.pageX - row.offsetLeft;
+  const walk = (x - startX) * 0.9;
+  row.scrollLeft = scrollLeft - walk;
+});
+</script>
+<script>
+function toggleHeart(btn) {
+  const icon = btn.querySelector('.heart-icon');
+  if (icon.querySelector('.pink-dot')) {
+    icon.removeChild(icon.querySelector('.pink-dot'));
+  } else {
+    const dot = document.createElement('span');
+    dot.className = 'pink-dot';
+    icon.appendChild(dot);
+  }
+}
+</script>
+  <script>
+    function goCheckout(){
+      window.location.href = "/billing.html";
+    }
+    
+  </script>
+  <script src="js/nav.js"></script>
+</body>
+</html>

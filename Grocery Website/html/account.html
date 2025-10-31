@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Account</title>
+  <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/nav.css">
+  <style>
+.main-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 0;
+  display: flex;
+  gap: 0;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  padding-top: 54px;
+}
+
+.side-btn {
+  width: 400px;
+  border-radius: 22px;
+  font-size: 2rem;
+  font-weight: 500;
+  padding: 28px 0;
+  outline: none;
+  margin-bottom: 14px;
+  color: #fff;
+  box-shadow: 2px 6px 11px rgba(44,44,44,0.07);
+  border: none;
+  cursor: pointer;
+  background: #62bb60; /* green default */
+  transition: background 0.2s;
+}
+
+.side-btn.active {
+  background: #000;
+  color: #fff;
+}
+
+/* Profile content */
+.profile-content {
+  flex: 1;
+  padding-top: 40px;
+  padding-left: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+.profile-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  margin-bottom: 22px;
+}
+
+.profile-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #eee;
+  margin-right: 18px;
+}
+
+.main-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 10px;
+  color: #1a1a1a;
+  font-family: 'Poppins', serif;
+  width: 100%;
+}
+
+.profile-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-gap: 30px 30px;
+  margin-top: 24px;
+  max-width: 1020px;
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 1.25rem;
+  color: #292929;
+}
+
+input[type="text"], input[type="email"] {
+  font-size: 1.2rem;
+  padding: 18px 22px;
+  border-radius: 12px;
+  border: 2px solid #353535;
+  outline: none;
+  font-family: 'Poppins', serif;
+  margin-top: 2px;
+  background: #fff;
+  transition: border 0.1s;
+}
+
+input[type="text"]:focus, input[type="email"]:focus {
+  border: 2px solid #62bb60;
+}
+
+/* -------------------------------------------- */
+/* 📱 Tablet view (max-width: 992px) */
+/* -------------------------------------------- */
+@media (max-width: 992px) {
+  .main-container {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .sidebar {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    padding-top: 0;
+  }
+
+  .side-btn {
+    width: 45%;
+    font-size: 1.6rem;
+    padding: 18px 0;
+  }
+
+  .profile-content {
+    padding: 20px 10px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  .main-title {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+
+  .profile-img {
+    width: 90px;
+    height: 90px;
+  }
+}
+
+/* -------------------------------------------- */
+/* 📱 Mobile view (max-width: 600px) */
+/* -------------------------------------------- */
+@media (max-width: 600px) {
+  .sidebar {
+    flex-direction: column;
+    width: 100%;
+    align-items: stretch;
+    padding: 20px 0;
+  }
+
+  .side-btn {
+    width: 90%;
+    font-size: 1.4rem;
+    padding: 16px 0;
+    margin: 0 auto 10px auto;
+  }
+
+  .main-title {
+    font-size: 1.8rem;
+    margin-bottom: 18px;
+  }
+
+  .profile-content {
+    padding: 10px;
+  }
+
+  .profile-form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  input[type="text"], input[type="email"] {
+    font-size: 1rem;
+    padding: 14px 18px;
+  }
+
+  label {
+    font-size: 1.1rem;
+  }
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html">Blogs</a>
+      <a href="contact.html">Contact Us</a>
+      <a href="about.html" class="active">About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="main-title">My Account</div>
+  <div class="main-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <button class="side-btn active" onclick="window.location.href='account.html'">Personal Information</button>
+      <button class="side-btn" onclick="window.location.href='order.html'">My Order</button>
+      <button class="side-btn" onclick="window.location.href='password.html'">Password Manager</button>
+      <button class="side-btn" onclick="window.location.href='logout.html'">Logout</button>
+    </div>
+    <!-- Content/Form -->
+    <div class="profile-content">
+      <div class="profile-header">
+        <img src="images/abou3.png" alt="Profile" class="profile-img">
+      </div>
+      <form class="profile-form">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Enter first name">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Enter last name">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label>E-mail</label>
+          <input type="email" placeholder="Enter email id">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label>Phone</label>
+          <input type="text" placeholder="Enter phone number">
+        </div>
+        <div class="form-group" style="grid-column: span 2;">
+          <label>Gender</label>
+          <input type="text" placeholder="Enter gender">
+        </div>
+        <button class="side-btn">Update Changes</button>
+      </form>
+    </div>
+  </div>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+</body>
+</html>

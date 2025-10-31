@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Blog</title>
+  <link href="https://fonts.googleapis.com/css?family=Nunito+Sans:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/nav.css">
+<style>
+.blog-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 0 20px;
+}
+
+.blog-title {
+  text-align: center;
+  font-weight: 600;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.blog-subtitle {
+  text-align: center;
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-bottom: 50px;
+}
+
+.blog-subtitle .highlight {
+  color: #37ac37;
+  font-weight: 600;
+}
+
+.content-row {
+  display: flex;
+  gap: 40px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.blog-image-section {
+  flex: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.main-blog-image {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 40px;
+  object-fit: cover;
+  aspect-ratio: 16/9;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+.sidebar {
+  flex: 1;
+  min-width: 260px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.search-box .search-label {
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input-wrapper input[type="text"] {
+  width: 80%;
+  padding: 12px 42px 12px 16px;
+  border: 1.5px solid #bbb;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-icon {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: #d0ccd8;
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+.category-section {
+  margin-top: 10px;
+}
+
+.category-title {
+  font-size: 1.3rem;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.category-btn {
+  display: block;
+  width: 100%;
+  margin-bottom: 17px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1.6px solid #848484;
+  background: #fff;
+  font-size: 1.1rem;
+  text-align: left;
+  outline: none;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(80,80,80,0.09);
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+}
+
+.category-btn:last-child {
+  margin-bottom: 0;
+}
+
+.category-btn:hover {
+  background: #f1faf1;
+  box-shadow: 0 4px 18px rgba(109, 190, 109, 0.07);
+  border-color: #37ac37;
+}
+@media (max-width: 1024px) {
+  .content-row {
+    gap: 25px;
+  }
+
+  .blog-title {
+    font-size: 2.2rem;
+  }
+
+  .blog-subtitle {
+    font-size: 1.3rem;
+  }
+
+  .main-blog-image {
+    max-width: 500px;
+    border-radius: 30px;
+  }
+
+  .sidebar {
+    max-width: 280px;
+  }
+
+  .category-btn {
+    font-size: 1rem;
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 767px) {
+  .content-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .blog-title {
+    font-size: 2rem;
+  }
+
+  .blog-subtitle {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+  }
+
+  .main-blog-image {
+    max-width: 100%;
+    border-radius: 25px;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .category-btn {
+    font-size: 1rem;
+    padding: 12px 16px;
+  }
+
+  .search-box .search-label {
+    font-size: 1rem;
+  }
+}
+.blog-detail-container {
+  max-width: 1350px;
+  margin: 0 auto;
+  padding: 32px 24px 0 24px;
+  display: flex;
+  gap: 64px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.blog-main {
+  flex: 2.3;
+}
+
+.blog-heading {
+  font-size: 2.35rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  margin-top: 0;
+  line-height: 1.21;
+}
+
+.blog-date {
+  font-size: 1.15rem;
+  color: #888;
+  margin-bottom: 30px;
+}
+
+.main-blog-img-wrap {
+  margin-bottom: 30px;
+  margin-top: 10px;
+  border-radius: 48px;
+  overflow: hidden;
+  max-width: 800px;
+}
+
+.main-blog-img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 48px;
+  aspect-ratio: 16/8.2;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.07);
+}
+
+.blog-subheading {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-top: 38px;
+  margin-bottom: 10px;
+  line-height: 1.23;
+}
+
+
+.blog-sidebar {
+  flex: 1;
+  min-width: 290px;
+  max-width: 370px;
+  margin-top: 50px;
+}
+
+.sidebar-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 38px;
+}
+
+.sidebar-post {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 50px;
+}
+
+.sidebar-thumb {
+  width: 108px;
+  height: 108px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 2px 9px rgba(120,180,120,0.09);
+}
+
+.sidebar-post-title {
+  font-size: 1.19rem;
+  font-weight: 400;
+  margin-bottom: 7px;
+  line-height: 1.23;
+  color: #222;
+}
+
+.sidebar-post-date {
+  font-size: 1.12rem;
+  color: #888;
+  margin-top: 2px;
+}
+
+.sidebar-sale-note {
+  font-size: 1.19rem;
+  color: #222;
+  margin-top: 32px;
+  text-align: left;
+}
+
+.sidebar-post:last-child .sidebar-thumb {
+  width: 170px;
+  height: 170px;
+  border-radius: 28px;
+  margin-bottom: 11px;
+}
+
+.sidebar-post:last-child .sidebar-sale-note {
+  text-align: center;
+  margin-top: 8px;
+}
+
+/* Responsive */
+@media (max-width: 950px) {
+  .blog-detail-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .blog-sidebar {
+    max-width: 100%;
+    min-width: unset;
+    margin-top: 34px;
+  }
+}
+
+@media (max-width: 600px) {
+  .blog-heading { font-size: 1.3rem; }
+  .sidebar-title { font-size: 1.3rem; }
+  .main-blog-img-wrap, .main-blog-img { border-radius: 18px; }
+  .sidebar-thumb, .sidebar-post:last-child .sidebar-thumb { width: 74px; height: 74px; border-radius: 12px; }
+}
+</style>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="navbar-top">
+      <div class="navbar-logo">
+        <img src="images/logo.png" alt="Logo">
+      </div>
+      <div class="navbar-search">
+        <div class="search-bar">
+          <input type="text" placeholder="Search product category">
+          <button class="search-btn">🔍</button>
+        </div>
+      </div>
+      <div class="navbar-actions">
+        <span class="icon-wrap"><span class="icon" id="likeIcon">♥</span></span>
+        <span class="icon-wrap"><span class="icon" id="cartIcon">🛒</span></span>
+        <span class="icon-wrap"><span class="icon" id="bellIcon">🔔</span></span>
+        <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePic">
+        <button class="hamburger" id="hamburger">☰</button>
+      </div>
+    </div>
+    <div class="menu-bar">
+      <a href="index.html">Home</a>
+      <a href="shopping.html">Shopping</a>
+      <a href="categories.html">Categories</a>
+      <a href="blogs.html" class="active">Blogs</a>
+      <a href="contact.html" >Contact Us</a>
+      <a href="about.html" >About Us</a>
+    </div>
+  </nav>
+
+  <div class="notification-overlay" id="notifOverlay">
+    <div class="notif-content">
+      <span class="close-btn" id="closeNotif">&times;</span>
+      <div style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">Order Updates</div>
+      <ul>
+        <li>“Your order has been placed successfully! We’ll notify you once it’s out for delivery.”</li>
+        <li>“Good news! Your groceries are on the way. Track your delivery in real time.”</li>
+        <li>“Your order has been delivered. Thank you for shopping with us!”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="shopping.html">Shopping</a>
+    <a href="categories.html">Categories</a>
+    <a href="blogs.html">Blogs</a>
+    <a href="contact.html">Contact Us</a>
+    <a href="about.html">About Us</a>
+    <div class="mobile-icons-row">
+      <img src="https://randomuser.me/api/portraits/men/1.jpg" class="profile-pic" id="profilePicMobile">
+      <span class="icon-wrap"><span class="icon" id="likeIconMobile">♥</span></span>
+      <span class="icon-wrap"><span class="icon" id="cartIconMobile">🛒</span></span>
+      <span class="icon-wrap"><span class="icon" id="bellIconMobile">🔔</span></span>
+    </div>
+  </div>
+  <div class="profile-dropdown" id="profileDropdown">
+    <div class="dropdown-header">My Account</div>
+    <a href="account.html">Personal Information</a>
+    <a href="order.html">My Orders</a>
+    <a href="track.html">Tracking Order</a>
+    <a href="password.html">Password Manager</a>
+    <a href="logout.html">Logout</a>
+  </div>
+
+  <div class="blog-container">
+    <h1 class="blog-title">Our Blog</h1>
+    <h2 class="blog-subtitle">
+      Our Latest <span class="highlight">News & Blogs</span>
+    </h2>
+    <div class="content-row">
+      <div class="blog-image-section">
+        <img src="images/blog.png" alt="Shopping" class="main-blog-image">
+      </div>
+      <aside class="sidebar">
+        <div class="search-box">
+          <label for="search" class="search-label">Search</label>
+          <div class="search-input-wrapper">
+            <input type="text" id="search" placeholder="Search">
+            <span class="search-icon">&#128269;</span>
+          </div>
+        </div>
+        <div class="category-section">
+          <h3 class="category-title">Poplar Category</h3>
+          <button class="category-btn">Shopping Tips</button>
+          <button class="category-btn">Grocery</button>
+          <button class="category-btn">Fruits&amp;Vegetables</button>
+          <button class="category-btn">Bakery Products</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+   <div class="blog-detail-container">
+    <div class="blog-main">
+      <h1 class="blog-heading">Order Picking: Meaning, Methods &amp; Best Choice for Your Grocery</h1>
+      <div class="blog-date">June 20,2025</div>
+      <div class="main-blog-img-wrap">
+        <img class="main-blog-img" src="images/blog2.png" alt="Sale Image">
+      </div>
+      <h2 class="blog-subheading">What is Assortment Planning in Retail &amp; How to Optimize It?</h2>
+      <div class="blog-date">May 12,2025</div>
+    </div>
+    <aside class="blog-sidebar">
+      <h3 class="sidebar-title">Recent Post</h3>
+      
+      <div class="sidebar-post">
+        <img src="images/blog-1.png" alt="Omnichannel" class="sidebar-thumb">
+        <div>
+          <div class="sidebar-post-title">Why is Omnichannel Grocery Changing the Way Your Customers Shop</div>
+          <div class="sidebar-post-date">10 July 2024</div>
+        </div>
+      </div>
+
+      <div class="sidebar-post">
+        <img src="images/blog-2.png" alt="Order MGMT" class="sidebar-thumb">
+        <div>
+          <div class="sidebar-post-title">What is Distributed Order Management (Dom) &amp; How Does It Work?</div>
+          <div class="sidebar-post-date">12 August 2023</div>
+        </div>
+      </div>
+
+      <div class="sidebar-post">
+        <img src="images/blog3.png" alt="Sale 20%" class="sidebar-thumb">
+        <div>
+          <div class="sidebar-post-title"></div>
+          <div class="sidebar-sale-note">Sale upto 20%</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <footer class="footer">
+  <div class="footer-container">
+    <div class="footer-left">
+      <img class="footer-photo" src="images/footer.png" alt="Profile"/>
+      <div class="footer-social-block">
+        <div class="footer-logo">
+          <img src="images/logo.png" alt="Logo"/>
+        </div>
+        <div class="footer-social-title">Follow Us On :</div>
+        <div class="social-icons">
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/facebook-new.png" alt="Facebook"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/instagram-new.png" alt="Instagram"/></a>
+          <a href="#"><img src="https://img.icons8.com/ios-filled/100/000000/whatsapp--v1.png" alt="WhatsApp"/></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div>company</div>
+        <span>About us</span><br/>
+        <span>Blog</span><br/>
+        <span>Contact us</span><br/>
+        <span>Career</span>
+      </div>
+      <div class="footer-col">
+        <div>Customer service</div>
+        <span>My Account</span><br/>
+        <span>Track your order</span><br/>
+        <span>Return</span><br/>
+        <span>FAQ</span>
+      </div>
+      <div class="footer-col">
+        <div>Our information</div>
+        <span>Privacy</span><br/>
+        <span>User terms&Conditions</span><br/>
+        <span>Return Policy</span>
+      </div>
+      <div class="footer-col">
+        <div>Contact info</div>
+        <span>123-456-789</span><br/>
+        <span>example@gmail.com</span><br/>
+        <span>72,north street</span><br/>
+        <span>Mumbai-001</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-copyright">
+    © 2025 My market. All rights reserved.
+  </div>
+  <div class="footer-bottom-links">
+    <a href="#">Terms & Conditions</a> | <a href="#">Privacy Policy</a>
+  </div>
+</footer>
+  <script src="js/nav.js"></script>
+</body>
+</html>
